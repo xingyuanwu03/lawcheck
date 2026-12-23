@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>律证 LawCheck｜法律文稿复核</title>  <script type="module" crossorigin src="./assets/index-xUvqoYpO.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DezU0v5b.css">
+</head>
+<body>
+<header class="mast"><div><strong>律证</strong> <span>LawCheck</span></div><button id="open-library">法规库</button></header>
+<main>
+<section class="intro"><div><h1>法律文稿复核</h1><p>核对法条引用，逐处审阅原文与修改建议。</p></div><button id="load-demo" disabled>载入租赁示例</button></section>
+<div class="toolbar">
+<label class="button">导入文稿<input id="file" type="file" accept=".txt,.docx,.pdf" hidden></label>
+<button id="run" class="primary" disabled>开始核验</button><button id="undo" disabled>撤销</button>
+<button id="export">导出审阅报告</button><button id="save">保存项目</button>
+<label class="button">打开项目<input id="project" type="file" accept=".json" hidden></label>
+<button id="download">下载文稿</button>
+</div>
+<p id="status" role="status" aria-live="polite">正在加载法规库…</p>
+<div class="workspace">
+<section class="panel"><div class="panel-head"><h2>文稿</h2><small id="document-name"></small></div><label class="sr" for="draft">待核验文稿</label><textarea id="draft" placeholder="粘贴案例分析、咨询答复或其他法律文稿"></textarea></section>
+<section class="panel"><div class="panel-head"><h2>审阅结果</h2><span id="count"></span></div><div id="results"><p class="empty">导入文稿或载入示例后开始核验。</p></div></section>
+</div>
+<section class="panel summary"><div class="panel-head"><h2>全文依据清单</h2></div><div id="citations" class="empty">核验后显示各引用在文稿中的位置。</div></section>
+</main>
+<dialog id="library"><div class="panel-head"><h2>法规库</h2><form method="dialog"><button>关闭</button></form></div><div class="library-body"><div id="sources"></div><label for="query">搜索条文</label> <input id="query" placeholder="如 722 或 租赁"><div id="lookup"></div></div></dialog>
+</body></html>
