@@ -1,0 +1,6 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./lib-Cpt1RTHC.js","./rolldown-runtime-CRPlNszT.js"])))=>i.map(i=>d[i]);
+import{o as e}from"./rolldown-runtime-CRPlNszT.js";import{t}from"./preload-helper-R788qrqa.js";var n=new URL(`pdf.worker.min-CIqJB0yW.mjs`,import.meta.url).href;async function r(r,i){if(![`docx`,`pdf`].includes(i))throw Error(`请选择 TXT、DOCX 或 PDF 文件。`);if(r.size>20971520)throw Error(`文件超过 20 MB。`);let a=await r.arrayBuffer();if(i===`docx`)return(await(await t(()=>import(`./lib-Cpt1RTHC.js`).then(t=>e(t.default,1)),__vite__mapDeps([0,1]),import.meta.url)).extractRawText({arrayBuffer:a})).value;let o=await t(()=>import(`./pdf-C29Kh7HW.js`),[],import.meta.url);o.GlobalWorkerOptions.workerSrc=n;let s=new URL(`./`,window.location.href).href,c=o.getDocument({data:a,cMapUrl:s+`cmaps/`,cMapPacked:!0,standardFontDataUrl:s+`standard_fonts/`});try{let e=await c.promise;if(e.numPages>200)throw Error(`PDF 超过 200 页。`);let t=[];for(let n=1;n<=e.numPages;n++){let r=await e.getPage(n),i=await r.getTextContent();t.push(i.items.map(e=>e.str===void 0?``:e.str+(e.hasEOL?`
+`:``)).join(``)),r.cleanup()}return t.some(e=>e.trim())?t.map((e,t)=>`【PDF 第 `+(t+1)+` 页】
+`+e).join(`
+
+`):``}finally{await c.destroy()}}export{r as readDocument};
